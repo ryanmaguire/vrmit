@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cvyx75q640q4l"]
 
-[ext_resource type="Script" uid="uid://db76satkubbrt" path="res://assets/arrow.gd" id="1_gxkeg"]
+[ext_resource type="Script" uid="uid://db76satkubbrt" path="res://modules/math/xy_plot/arrow/arrow.gd" id="1_gxkeg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a7oqf"]
 shading_mode = 0

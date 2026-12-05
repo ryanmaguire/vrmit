@@ -1,4 +1,7 @@
 @tool
+
+class_name MathSurface
+
 extends MeshInstance3D
 
 @export var create = false

@@ -1,6 +1,6 @@
 @tool
 
-extends "res://assets/xy_plot/surface.gd"
+extends MathSurface
 
 @export var expression_x: String
 @export var expression_y: String

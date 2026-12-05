@@ -1,13 +1,13 @@
 [gd_scene load_steps=11 format=4 uid="uid://bntjhs7rr2his"]
 
-[ext_resource type="Script" uid="uid://mw2kl4tdrere" path="res://assets/pickable/plots/xy-plot/xy_plot.gd" id="2_26yfa"]
-[ext_resource type="Script" uid="uid://ddpbfqvggaw26" path="res://assets/xy_plot/function.gd" id="2_aisq3"]
+[ext_resource type="Script" uid="uid://mw2kl4tdrere" path="res://modules/math/plots/xy-plot/xy_plot.gd" id="2_26yfa"]
+[ext_resource type="Script" uid="uid://ddpbfqvggaw26" path="res://modules/math/xy_plot/function.gd" id="2_aisq3"]
 [ext_resource type="Material" uid="uid://csf3dnt10tubq" path="res://materials/surface_material.tres" id="2_cgxtg"]
 [ext_resource type="Material" uid="uid://bbspaiih0uc8j" path="res://materials/surface_material_empty.tres" id="3_26yfa"]
-[ext_resource type="PackedScene" uid="uid://cpj1jhr6lqmom" path="res://assets/pickable/plots/resources/tangent_plane/tangent_plane.tscn" id="4_061ke"]
-[ext_resource type="PackedScene" uid="uid://ok4n8ynsdcvi" path="res://assets/pickable/plots/resources/gradient_arrow/gradient_arrow.tscn" id="5_064cm"]
-[ext_resource type="PackedScene" uid="uid://c4cbjp1r7xdqu" path="res://assets/pickable/plots/resources/level_curves/level_curves.tscn" id="6_8t5q5"]
-[ext_resource type="PackedScene" uid="uid://wb5ulc01y2cn" path="res://assets/pickable/plots/resources/cursor_dot/cursor_dot.tscn" id="6_26yfa"]
+[ext_resource type="PackedScene" uid="uid://cpj1jhr6lqmom" path="res://modules/math/plots/resources/tangent_plane/tangent_plane.tscn" id="4_061ke"]
+[ext_resource type="PackedScene" uid="uid://ok4n8ynsdcvi" path="res://modules/math/plots/resources/gradient_arrow/gradient_arrow.tscn" id="5_064cm"]
+[ext_resource type="PackedScene" uid="uid://c4cbjp1r7xdqu" path="res://modules/math/plots/resources/level_curves/level_curves.tscn" id="6_8t5q5"]
+[ext_resource type="PackedScene" uid="uid://wb5ulc01y2cn" path="res://modules/math/plots/resources/cursor_dot/cursor_dot.tscn" id="6_26yfa"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_26yfa"]
 _surfaces = [{
