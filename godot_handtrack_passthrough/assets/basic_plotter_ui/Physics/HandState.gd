@@ -30,7 +30,7 @@ func _init(hand_pose_detector : HandPoseDetector, index_area : Area3D, thumb_are
 	hand_tracker = self.hand_pose_detector.get_hand_tracker()
 	
 	
-func update(vector_field : MeshInstance3D) -> void:
+func update(vector_field : Node3D) -> void:
 	if hand_pose_detector == null:
 		return
 	

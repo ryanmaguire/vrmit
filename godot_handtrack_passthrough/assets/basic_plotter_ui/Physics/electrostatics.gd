@@ -111,7 +111,7 @@ func _ready() -> void:
 	add_to_group("physics_tool_controller")
 	var tree = get_tree()
 
-	vector_field = tree.get_first_node_in_group("fields")
+	vector_field = tree.get_first_node_in_group(&"core/workspace")
 	r_hand_pose_detector = tree.get_first_node_in_group("r_hand_pose_detector")
 	l_hand_pose_detector = tree.get_first_node_in_group("l_hand_pose_detector")
 
