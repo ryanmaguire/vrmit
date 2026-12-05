@@ -337,19 +337,6 @@ transparent = 1
 unshaded = true
 scene_properties_keys = PackedStringArray("inventory_wheel.gd")
 
-[node name="VectorField" parent="." unique_id=457251798 groups=["fields"] instance=ExtResource("25_2f3dj")]
-transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0.5, 0)
-visible = false
-mesh = null
-skeleton = NodePath("../Plot/XYPlot")
-x_min = -5
-x_max = 5
-y_min = -5
-y_max = 5
-z_min = -5
-z_max = 5
-resolution = 2.0
-
 [node name="Plot" parent="." unique_id=1731135529 instance=ExtResource("25_og1vs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 visible = false
@@ -370,26 +357,13 @@ cursorX = 0.0
 cursorZ = 0.0
 surface_material = SubResource("StandardMaterial3D_kmb1v")
 surface_material_empty = SubResource("StandardMaterial3D_fuf3a")
-field = NodePath("../../VectorField")
+field = NodePath("../../Workspace/Axes/MathSpace/VectorField")
 
 [node name="TangentPlane" parent="Plot/XYPlot" index="3"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 
 [node name="GradientArrow" parent="Plot/XYPlot" index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="XYPlot" parent="." unique_id=1656272618 node_paths=PackedStringArray("field") instance=ExtResource("29_yq6so")]
-transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0, 0)
-visible = false
-mesh = null
-a = 1.0
-x_min = -5
-x_max = 5
-z_min = -5
-z_max = 5
-surface_material = SubResource("StandardMaterial3D_pibwh")
-surface_material_empty = SubResource("StandardMaterial3D_c6pm6")
-field = NodePath("../VectorField")
 
 [node name="Circuits" type="Node3D" parent="." unique_id=807993156]
 
@@ -465,6 +439,32 @@ unit_size = 5.0
 max_db = 0.0
 max_distance = 3.0
 panning_strength = 1.6
+
+[node name="MathSpace" type="Node3D" parent="Workspace/Axes" unique_id=57448726]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="VectorField" parent="Workspace/Axes/MathSpace" unique_id=457251798 groups=["fields"] instance=ExtResource("25_2f3dj")]
+mesh = null
+skeleton = NodePath("../../../../Plot/XYPlot")
+x_min = -5
+x_max = 5
+y_min = -5
+y_max = 5
+z_min = -5
+z_max = 5
+resolution = 2.0
+
+[node name="XYPlot" parent="Workspace/Axes/MathSpace" unique_id=1656272618 node_paths=PackedStringArray("field") instance=ExtResource("29_yq6so")]
+mesh = null
+skeleton = NodePath("../../../..")
+a = 1.0
+x_min = -5
+x_max = 5
+z_min = -5
+z_max = 5
+surface_material = SubResource("StandardMaterial3D_pibwh")
+surface_material_empty = SubResource("StandardMaterial3D_c6pm6")
+field = NodePath("../VectorField")
 
 [editable path="XROrigin3D/LeftTrackedHand/LeftHandHumanoid2"]
 [editable path="XROrigin3D/RightTrackedHand/RightHandHumanoid2"]

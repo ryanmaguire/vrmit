@@ -98,12 +98,12 @@ func _ready() -> void:
 	#GlobalSignals.connect("expression_entered", _on_expression_entered)
 	GlobalSignals.connect("update_slider", _on_update_slider)
 	GlobalSignals.connect("update_function_scale", _on_update_slider)
-	GlobalSignals.connect("set_rotating", _on_set_rotating)
-	GlobalSignals.connect("update_plot_scale", _on_update_plot_scale)
+	#GlobalSignals.connect("set_rotating", _on_set_rotating)
+	#GlobalSignals.connect("update_plot_scale", _on_update_plot_scale)
 	
 	# NEW: UI → surface controls
-	if GlobalSignals.has_signal("set_axis_visibility"):
-		GlobalSignals.connect("set_axis_visibility", _on_set_cartesian_basis)
+	#if GlobalSignals.has_signal("set_axis_visibility"):
+	#	GlobalSignals.connect("set_axis_visibility", _on_set_cartesian_basis)
 	if GlobalSignals.has_signal("set_level_curves"):
 		GlobalSignals.connect("set_level_curves", _on_set_level_curves)
 	if GlobalSignals.has_signal("set_tangent_plane"):
@@ -1124,27 +1124,27 @@ var _locked_euler := Vector3.ZERO
 
 @export var yaw_speed: float = 1.0  # radians per second
 
-func _physics_process(delta: float) -> void:
-	# If not locked just rotate in local space (unchanged behavior).
-	if not locked_spatial_rotation:
-		if is_rotating:
-			rotate_y(yaw_speed * delta)
-		return
+# func _physics_process(delta: float) -> void:
+# 	# If not locked just rotate in local space (unchanged behavior).
+# 	if not locked_spatial_rotation:
+# 		if is_rotating:
+# 			rotate_y(yaw_speed * delta)
+# 		return
 
-	# Locked: apply yaw in WORLD Y and keep pitch/roll locked.
-	# Read current global yaw, add consistent yaw increment,
-	# then build a world basis from (locked_pitch, new_yaw, locked_roll).
-	if locked_spatial_rotation:
-		var t := global_transform
-		var cur_scale := t.basis.get_scale()
-		var cur_e := t.basis.get_euler()
-		var new_yaw := cur_e.y
-		if is_rotating:
-			new_yaw += yaw_speed * delta
-		var new_e := Vector3(_locked_euler.x, new_yaw, _locked_euler.z)
-		var rot_basis := Basis.from_euler(new_e).orthonormalized()
-		t.basis = rot_basis.scaled(cur_scale)
-		global_transform = t
+# 	# Locked: apply yaw in WORLD Y and keep pitch/roll locked.
+# 	# Read current global yaw, add consistent yaw increment,
+# 	# then build a world basis from (locked_pitch, new_yaw, locked_roll).
+# 	if locked_spatial_rotation:
+# 		var t := global_transform
+# 		var cur_scale := t.basis.get_scale()
+# 		var cur_e := t.basis.get_euler()
+# 		var new_yaw := cur_e.y
+# 		if is_rotating:
+# 			new_yaw += yaw_speed * delta
+# 		var new_e := Vector3(_locked_euler.x, new_yaw, _locked_euler.z)
+# 		var rot_basis := Basis.from_euler(new_e).orthonormalized()
+# 		t.basis = rot_basis.scaled(cur_scale)
+# 		global_transform = t
 
 ## Signal function when plot scale is changed
 ##
